@@ -2,7 +2,7 @@
 
 const express = require('express');
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = "ramdomharkiratilovekiara"
+const JWT_SECRET = "shiva@1234"
 const app = express();
 app.use(express.json());
 
