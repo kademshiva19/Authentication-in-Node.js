@@ -3,7 +3,17 @@
     <body>
       <script>
         async function signup() {
-        async function signup() {
+        async function signin() {
+        async function getUserInformation() {
+          const token = localStorage.getItem("token");
+          if (token) {
+            const response = await axios.get("http://localhost:3000/me", {
+              headers: {
+                Authorization: token
+              }
+            });
+            document.getElementById("information").innerHTML = response.data.username;
+        }
           const username = document.getElementById("signup-username").value;
           const password = document.getElementById("signup-password").value;
           const response = await axios.post("http://localhost:3000/signup", {
@@ -12,7 +22,7 @@
           })
           localStorage.setItem("token", response.data.token);
           alert("Signed up successfully");
-}}
+}}}
       </script>
     <div>
     Signup
