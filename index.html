@@ -1,0 +1,35 @@
+<html> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.7/axios.min.js"></script>
+    <body>
+      <script>
+        async function signup() {
+        async function signup() {
+          const username = document.getElementById("signup-username").value;
+          const password = document.getElementById("signup-password").value;
+          const response = await axios.post("http://localhost:3000/signup", {
+            username: username,
+            password: password
+          })
+          localStorage.setItem("token", response.data.token);
+          alert("Signed up successfully");
+}}
+      </script>
+    <div>
+    Signup
+    <input id="signup-username" placeholder="Username">
+    <input id="signup-password" name="password" placeholder="Password">
+    <button onclick="signup()">Submit</button>
+</div>
+<div>
+    Signin
+    <input type="text" name="username" placeholder="Username">
+    <input type="password" name="password" placeholder="Password">
+    <button onclick="signin()">Submit</button>
+</div>
+<div>
+    User information: 
+    <div id="information"></div>
+    <button>logout</button>
+</div>
+  </body>
+</html>
